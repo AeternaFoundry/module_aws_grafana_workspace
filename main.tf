@@ -4,18 +4,18 @@ resource "aws_grafana_workspace" "grafana_workspaces" {
   account_access_type       = each.value.account_access_type
   authentication_providers  = each.value.authentication_providers
   permission_type           = each.value.permission_type
-  stack_set_name            = each.value.stack_set_name
-  role_arn                  = each.value.role_arn
-  region                    = each.value.region
-  organizational_units      = each.value.organizational_units
-  organization_role_name    = each.value.organization_role_name
-  notification_destinations = each.value.notification_destinations
-  name                      = each.value.name
-  kms_key_id                = each.value.kms_key_id
-  grafana_version           = each.value.grafana_version
-  description               = each.value.description
-  data_sources              = each.value.data_sources
   configuration             = each.value.configuration
+  data_sources              = each.value.data_sources
+  description               = each.value.description
+  grafana_version           = each.value.grafana_version
+  kms_key_id                = each.value.kms_key_id
+  name                      = each.value.name
+  notification_destinations = each.value.notification_destinations
+  organization_role_name    = each.value.organization_role_name
+  organizational_units      = each.value.organizational_units
+  region                    = each.value.region
+  role_arn                  = each.value.role_arn
+  stack_set_name            = each.value.stack_set_name
   tags                      = each.value.tags
   tags_all                  = each.value.tags_all
 
@@ -24,6 +24,14 @@ resource "aws_grafana_workspace" "grafana_workspaces" {
     content {
       prefix_list_ids = network_access_control.value.prefix_list_ids
       vpce_ids        = network_access_control.value.vpce_ids
+    }
+  }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      update = timeouts.value.update
     }
   }
 

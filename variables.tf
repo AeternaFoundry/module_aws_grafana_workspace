@@ -23,6 +23,9 @@ Optional:
     - network_access_control (block):
         - prefix_list_ids (required)
         - vpce_ids (required)
+    - timeouts (block):
+        - create (optional)
+        - update (optional)
     - vpc_configuration (block):
         - security_group_ids (required)
         - subnet_ids (required)
@@ -32,23 +35,27 @@ EOT
     account_access_type       = string
     authentication_providers  = list(string)
     permission_type           = string
-    stack_set_name            = optional(string)
-    role_arn                  = optional(string)
-    region                    = optional(string)
-    organizational_units      = optional(list(string))
-    organization_role_name    = optional(string)
-    notification_destinations = optional(list(string))
-    name                      = optional(string)
-    kms_key_id                = optional(string)
-    grafana_version           = optional(string)
-    description               = optional(string)
-    data_sources              = optional(list(string))
     configuration             = optional(string)
+    data_sources              = optional(list(string))
+    description               = optional(string)
+    grafana_version           = optional(string)
+    kms_key_id                = optional(string)
+    name                      = optional(string)
+    notification_destinations = optional(list(string))
+    organization_role_name    = optional(string)
+    organizational_units      = optional(list(string))
+    region                    = optional(string)
+    role_arn                  = optional(string)
+    stack_set_name            = optional(string)
     tags                      = optional(map(string))
     tags_all                  = optional(map(string))
     network_access_control = optional(object({
       prefix_list_ids = set(string)
       vpce_ids        = set(string)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      update = optional(string)
     }))
     vpc_configuration = optional(object({
       security_group_ids = set(string)
